@@ -1,191 +1,102 @@
 
+
+<h1>Carousel Component with Sling Model</h1>
+
 <sly data-sly-use.carousel="com.training.core.models.CarouselModel"></sly>
 
-<div class="cmp-carousel">
+<div class="carousel-container" data-sly-test="${carousel.slides}">
 
-    <div id="myCarousel" class="carousel slide">
+    <div class="carousel-slides">
 
-        <ol class="carousel-indicators">
+        <div data-sly-repeat.image="${carousel.slides}"
+             class="carousel-item ${imageList.first ? 'active' : ''}">
 
-            <li data-sly-repeat.image="${carousel.slides}"
-                data-target="#myCarousel"
-                data-slide-to="${imageList.index}"
-                class="${imageList.first ? 'active' : ''}">
-            </li>
-
-        </ol>
-
-        <div class="carousel-inner">
-
-            <div data-sly-repeat.image="${carousel.slides}"
-                 class="item ${imageList.first ? 'active' : ''}">
-
-                <img src="${image}"
-                     alt="Carousel image"
-                     class="cmp-carousel__image"/>
-
-            </div>
+            <img src="${image}" alt="Carousel Image"/>
 
         </div>
 
-        <a class="left carousel-control"
-           href="#myCarousel"
-           data-slide="prev">
-            <span class="glyphicon glyphicon-chevron-left"></span>
-        </a>
-
-        <a class="right carousel-control"
-           href="#myCarousel"
-           data-slide="next">
-            <span class="glyphicon glyphicon-chevron-right"></span>
-        </a>
-
     </div>
+
+    <button class="prev" type="button" onclick="changeSlide(this, -1)">
+        Previous
+    </button>
+
+    <button class="next" type="button" onclick="changeSlide(this, 1)">
+        Next
+    </button>
 
 </div>
 
+<p data-sly-test="${!carousel.slides}">
+    No carousel images found.
+</p>
 
-
-<!-- Bootstrap CSS -->
-<link rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"/>
-
-
-<!-- Custom CSS -->
-<style>
-
-.cmp-carousel {
-    width: 100%;
-    max-width: 1000px;
-    margin: 20px auto;
-    font-family: Arial, sans-serif;
-}
-
-.cmp-carousel h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* Carousel */
-.cmp-carousel .carousel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-
-/* IMPORTANT: Hide all slides except active */
-.cmp-carousel .carousel-inner > .item {
-    display: none;
-    position: relative;
-    transition: transform 0.6s ease-in-out;
-}
-
-/* Show only active slide */
-.cmp-carousel .carousel-inner > .active {
-    display: block;
-}
-
-/* Image */
-.cmp-carousel__image {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    display: block;
-}
-
-/* Caption */
-.cmp-carousel .carousel-caption {
-    background: rgba(0, 0, 0, 0.45);
-    padding: 12px;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    color: #fff;
-}
-
-/* Indicators */
-.cmp-carousel .carousel-indicators {
-    bottom: 10px;
-    z-index: 15;
-}
-
-.cmp-carousel .carousel-indicators li {
-    background: transparent;
-    border: 1px solid white;
-}
-
-.cmp-carousel .carousel-indicators li.active {
-    background: white;
-}
-
-/* Navigation */
-.cmp-carousel .carousel-control {
-    background-image: none;
-    opacity: 0.8;
-    z-index: 10;
-}
-
-.cmp-carousel .carousel-control:hover {
-    opacity: 1;
-}
-
-/* Responsive */
-@media(max-width: 768px) {
-    .cmp-carousel__image {
-        height: 250px;
-    }
-}
-
-@media(max-width: 480px) {
-    .cmp-carousel__image {
-        height: 180px;
-    }
-}
-
-</style>
-
-
-<!-- jQuery and Bootstrap JS -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-
-<!-- Carousel JavaScript -->
 <script>
 
-(function($) {
+    function changeSlide(button, direction) {
 
-    "use strict";
+        const container = button.closest('.carousel-container');
+        const slides = container.querySelectorAll('.carousel-item');
 
-    $(document).ready(function() {
+        let currentSlide = Array.from(slides).findIndex(
+            slide => slide.classList.contains('active')
+        );
 
-        $('.cmp-carousel .carousel').each(function() {
+        slides[currentSlide].classList.remove('active');
 
-            var carousel = $(this);
+        currentSlide = (currentSlide + direction + slides.length)
+            % slides.length;
 
-            var slides = carousel.find('.carousel-inner > .item');
+        slides[currentSlide].classList.add('active');
+    }
 
-            if (slides.length > 0) {
+    document.querySelectorAll('.carousel-container').forEach(container => {
 
-                // Ensure only first slide is active initially
-                slides.removeClass('active');
+        setInterval(() => {
 
-                slides.first().addClass('active');
+            const slides = container.querySelectorAll('.carousel-item');
 
-                // Initialize Bootstrap Carousel
-                carousel.carousel({
-                    interval: 3000,
-                    pause: 'hover',
-                    wrap: true
-                });
-
+            if (slides.length <= 1) {
+                return;
             }
 
-        });
+            let currentSlide = Array.from(slides).findIndex(
+                slide => slide.classList.contains('active')
+            );
+
+            slides[currentSlide].classList.remove('active');
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add('active');
+
+        }, 2000);
 
     });
 
-})(jQuery);
-
 </script>
+
+<style>
+
+    .carousel-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .carousel-item {
+        display: none;
+    }
+
+    .carousel-item.active {
+        display: block;
+    }
+
+    .carousel-item img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+</style>
