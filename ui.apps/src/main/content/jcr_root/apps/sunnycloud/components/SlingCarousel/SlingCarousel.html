@@ -1,48 +1,37 @@
 
+<sly data-sly-use.carousel="com.training.core.models.CarouselModel"></sly>
+
 <div class="cmp-carousel">
 
     <h2>Carousel Example</h2>
 
     <div id="myCarousel"
          class="carousel slide"
+         data-ride="carousel"
          data-interval="3000">
 
         <!-- Indicators -->
         <ol class="carousel-indicators">
 
-            <sly data-sly-list.group="${resource.listChildren}">
-                <sly data-sly-list.item="${group.listChildren}">
-
-                    <li data-target="#myCarousel"
-                        data-slide-to="${itemList.index}"
-                        class="${itemList.first && groupList.first ? 'active' : ''}">
-                    </li>
-
-                </sly>
-            </sly>
+            <li data-sly-repeat.slide="${carousel.slides}"
+                data-target="#myCarousel"
+                data-slide-to="${slideList.index}"
+                class="${slideList.first ? 'active' : ''}">
+            </li>
 
         </ol>
 
         <!-- Carousel Slides -->
         <div class="carousel-inner">
 
-            <sly data-sly-list.group="${resource.listChildren}">
-                <sly data-sly-list.item="${group.listChildren}">
+            <div data-sly-repeat.image="${carousel.slides}"
+                 class="item ${imageList.first ? 'active' : ''}">
 
-                    <div class="item ${itemList.first && groupList.first ? 'active' : ''}">
+                <img src="${image}"
+                     alt="Carousel image"
+                     class="cmp-carousel__image"/>
 
-                        <img src="${item.imagePath}"
-                             alt="${item.captionText}"
-                             class="cmp-carousel__image"/>
-
-                        <div class="carousel-caption">
-                            <h3>${item.captionText}</h3>
-                        </div>
-
-                    </div>
-
-                </sly>
-            </sly>
+            </div>
 
         </div>
 
@@ -69,6 +58,7 @@
     </div>
 
 </div>
+
 
 
 <!-- Bootstrap CSS -->
