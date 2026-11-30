@@ -21,7 +21,7 @@ import javax.annotation.PostConstruct;
         adapters = SampleInterface.class,
         defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 @Getter
-public class SampleModelWithAdapters implements SampleInterface {
+public class  SampleModelWithAdapters implements SampleInterface {
 
     @ValueMapValue
     private String sampleText;
@@ -62,19 +62,12 @@ public class SampleModelWithAdapters implements SampleInterface {
                     ValueMap vm = jcrContent.adaptTo(ValueMap.class);
                     pageTitleViaSling = vm.get("jcr:title", String.class);
                 }
-
                 // By Using Page API
                 pageTitleViaAEM= currentPage.getTitle();
-
                 // Assigning via Sling Model
                 stringFromService = myFirstServicePrintLog.PrintLog();
-
             }
         }
-
-
     }
-
-
 
 }

@@ -56,8 +56,5 @@ public class MultiFieldWithSlingModel {
         }
         logger.info("NewData from PostConstruct init Method::::::::::::::::"+newData);
         logger.info("Completed the init Method");
-
     }
-
-
 }
