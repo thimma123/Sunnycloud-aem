@@ -1,5 +1,4 @@
 
-
 <h1>Carousel Component with Sling Model</h1>
 
 <sly data-sly-use.carousel="com.training.core.models.CarouselModel"></sly>
@@ -17,14 +16,6 @@
 
     </div>
 
-    <button class="prev" type="button" onclick="changeSlide(this, -1)">
-        Previous
-    </button>
-
-    <button class="next" type="button" onclick="changeSlide(this, 1)">
-        Next
-    </button>
-
 </div>
 
 <p data-sly-test="${!carousel.slides}">
@@ -33,44 +24,25 @@
 
 <script>
 
-    function changeSlide(button, direction) {
-
-        const container = button.closest('.carousel-container');
-        const slides = container.querySelectorAll('.carousel-item');
-
-        let currentSlide = Array.from(slides).findIndex(
-            slide => slide.classList.contains('active')
-        );
-
-        slides[currentSlide].classList.remove('active');
-
-        currentSlide = (currentSlide + direction + slides.length)
-            % slides.length;
-
-        slides[currentSlide].classList.add('active');
-    }
-
     document.querySelectorAll('.carousel-container').forEach(container => {
 
-        setInterval(() => {
+        const slides = container.querySelectorAll('.carousel-item');
 
-            const slides = container.querySelectorAll('.carousel-item');
+        let currentSlide = 0;
 
-            if (slides.length <= 1) {
-                return;
-            }
+        if (slides.length > 1) {
 
-            let currentSlide = Array.from(slides).findIndex(
-                slide => slide.classList.contains('active')
-            );
+            setInterval(() => {
 
-            slides[currentSlide].classList.remove('active');
+                slides[currentSlide].classList.remove('active');
 
-            currentSlide = (currentSlide + 1) % slides.length;
+                currentSlide = (currentSlide + 1) % slides.length;
 
-            slides[currentSlide].classList.add('active');
+                slides[currentSlide].classList.add('active');
 
-        }, 2000);
+            }, 2000);
+
+        }
 
     });
 
@@ -79,10 +51,10 @@
 <style>
 
     .carousel-container {
-        position: relative;
         width: 100%;
         max-width: 800px;
         margin: auto;
+        overflow: hidden;
     }
 
     .carousel-item {
