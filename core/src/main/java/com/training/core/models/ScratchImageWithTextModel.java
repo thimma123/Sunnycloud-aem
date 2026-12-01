@@ -1,10 +1,12 @@
 package com.training.core.models;
 
+import com.training.core.services.SampleService;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.Optional;
 import org.apache.sling.models.annotations.Required;
+import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.ValueMapValue;
 
 @Model(adaptables = Resource.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
@@ -34,6 +36,9 @@ public class ScratchImageWithTextModel {
 
     @ValueMapValue
     private String bottomrighttext;
+
+    @OSGiService
+    SampleService sampleService;
 
     public String getName() { return name; }
     public String getRichtext() { return richtext; }

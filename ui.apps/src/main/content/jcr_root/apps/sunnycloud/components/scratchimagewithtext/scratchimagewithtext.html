@@ -38,11 +38,13 @@
 </style>
 
 <sly data-sly-use.model="${'com.training.core.models.ScratchImageWithTextModel'}"></sly>
+<sly data-sly-use.callServiceWithModel="${'com.training.core.models.SlingModelForCallingService'}"></sly>
 
 <sly data-sly-use.templates="core/wcm/components/commons/v1/templates.html" >
   <sly data-sly-call="${templates.placeholder @ isEmpty = !model.name}"></sly>
 </sly>
 
+<h1 Calling Data From Service ::::  ${callServiceWithModel.serviceData}></h1>
 <h2>${model.name}</h2>
 <p>${model.richtext @context='html'}</p>
 

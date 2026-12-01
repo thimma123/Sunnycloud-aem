@@ -7,13 +7,13 @@ import org.osgi.service.component.annotations.Component;
 public class SampleServiceImpl implements SampleService{
 
     @Override
-    public String getMessage() {
+    public String getName() {
         return "Hello from Sample Service!";
     }
 
     @Override
-    public String getWelcomeMessage(String name) {
-        return "Welcome to AEM, " + name;
+    public String getCity() {
+        return "Welcome to Bangalore";
     }
 
 }
