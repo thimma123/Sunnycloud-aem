@@ -1,9 +1,7 @@
-
-<h1>Carousel Component with Sling Model</h1>
-
 <sly data-sly-use.carousel="com.training.core.models.CarouselModel"></sly>
 
-<div class="carousel-container" data-sly-test="${carousel.slides}">
+<div class="carousel-container"
+     data-sly-test="${carousel.slides}">
 
     <div class="carousel-slides">
 
@@ -24,33 +22,8 @@
     No carousel images found.
 </p>
 
-<style>
-
-    .carousel-container {
-        width: 100%;
-        max-width: 800px;
-        margin: auto;
-        overflow: hidden;
-    }
-
-    .carousel-item {
-        display: none;
-    }
-
-    .carousel-item.active {
-        display: block;
-    }
-
-    .carousel-item img {
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-    }
-
-</style>
-
+<!-- Carousel functionality -->
 <script>
-
     document.querySelectorAll('.carousel-container').forEach(container => {
 
         const slides = container.querySelectorAll('.carousel-item');
@@ -72,5 +45,32 @@
         }
 
     });
-
 </script>
+
+<style>
+    .carousel-container {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        overflow: hidden;
+    }
+
+    .carousel-item {
+        display: none;
+    }
+
+    .carousel-item.active {
+        display: block;
+    }
+
+    .carousel-item img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+</style>
+
+<!-- Sling Model information displayed below carousel -->
+<div class="carousel-model-info">
+    <h3>${carousel.message}</h3>
+</div>

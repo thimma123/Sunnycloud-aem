@@ -48,6 +48,8 @@ public class CarouselModel {
 
     private String currentPagePath;
 
+    private String message;
+
     @ChildResource(name = "multiButtons")
     private List<CarouselItemModel> slides;
 
@@ -74,8 +76,10 @@ public class CarouselModel {
                 ? currentPage.getPath()
                 : "";
 
-        LOG.info("Carousel Resource Type: {}", resourceType);
-        LOG.info("Current Page Path: {}", currentPagePath);
+        // Prepare message to display in AEM page
+        message = "Carousel Component\n"
+                + "Resource type is: " + resourceType + "\n"
+                + "Current page is: " + currentPagePath + "\n";
 
         // Check whether multifield exists
         if (slides == null || slides.isEmpty()) {
