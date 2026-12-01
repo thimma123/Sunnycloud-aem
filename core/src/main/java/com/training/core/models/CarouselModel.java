@@ -1,18 +1,20 @@
 package com.training.core.models;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import lombok.Getter;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
-import org.apache.sling.models.annotations.injectorspecific.Self;
 import org.apache.sling.models.annotations.injectorspecific.ChildResource;
+import org.apache.sling.models.annotations.injectorspecific.Self;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Model(adaptables = Resource.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
+@Getter
 public class CarouselModel {
 
     private static final Logger LOG = LoggerFactory.getLogger(CarouselModel.class);
@@ -21,25 +23,35 @@ public class CarouselModel {
     private Resource resource;
 
     @ChildResource(name = "multiButtons")
-    private Resource multiButtons;
-
-    @Getter
-    private List<String> slides;
+    private List<CarouselItemModel> slides;
 
     @PostConstruct
     protected void init() {
 
-        slides = new ArrayList<>();
-        if (multiButtons == null) {
-            LOG.error("Multifield resource not found");
+        LOG.info("========== CarouselModel Initialization Started ==========");
+        // Identify current component resource
+        String resourcePath = resource != null ? resource.getPath() : "Resource not available";
+        LOG.info("Carousel Component Resource Path: {}", resourcePath);
+        // Check whether multifield exists
+        if (slides == null || slides.isEmpty()) {
+            LOG.warn("No carousel multifield items found at: {}", resourcePath);
+            slides = Collections.emptyList();
             return;
         }
-        for (Resource item : multiButtons.getChildren()) {
-            String image = item.getValueMap().get("imagePath", String.class);
-            if (image != null && !image.isEmpty()) {
-                slides.add(image);
+        LOG.info("Total multifield items retrieved: {}", slides.size());
+        // Validate child slide models
+        List<CarouselItemModel> validSlides = new ArrayList<>();
+        for (CarouselItemModel slide : slides) {
+            if (slide != null && slide.getImagePath() != null && !slide.getImagePath().trim().isEmpty()) {
+                validSlides.add(slide);
             }
         }
-        LOG.info("Total carousel images: {}", slides.size());
+        slides = validSlides;
+        if (slides.isEmpty()) {
+            LOG.warn("No valid carousel slides found at: {}", resourcePath);
+        } else {
+            LOG.info("Successfully loaded {} carousel slides", slides.size());
+        }
+        LOG.info("========== CarouselModel Initialization Completed ==========");
     }
 }
