@@ -7,10 +7,12 @@
 
     <div class="carousel-slides">
 
-        <div data-sly-repeat.image="${carousel.slides}"
-             class="carousel-item ${imageList.first ? 'active' : ''}">
+        <div data-sly-repeat.slide="${carousel.slides}"
+             class="carousel-item ${slideList.first ? 'active' : ''}">
 
-            <img src="${image}" alt="Carousel Image"/>
+            <img src="${slide.imagePath}" alt="${slide.captionText}"/>
+
+            <p>${slide.captionText}</p>
 
         </div>
 
@@ -21,6 +23,31 @@
 <p data-sly-test="${!carousel.slides}">
     No carousel images found.
 </p>
+
+<style>
+
+    .carousel-container {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        overflow: hidden;
+    }
+
+    .carousel-item {
+        display: none;
+    }
+
+    .carousel-item.active {
+        display: block;
+    }
+
+    .carousel-item img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+</style>
 
 <script>
 
@@ -47,28 +74,3 @@
     });
 
 </script>
-
-<style>
-
-    .carousel-container {
-        width: 100%;
-        max-width: 800px;
-        margin: auto;
-        overflow: hidden;
-    }
-
-    .carousel-item {
-        display: none;
-    }
-
-    .carousel-item.active {
-        display: block;
-    }
-
-    .carousel-item img {
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-    }
-
-</style>
