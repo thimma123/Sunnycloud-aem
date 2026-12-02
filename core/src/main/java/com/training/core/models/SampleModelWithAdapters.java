@@ -41,8 +41,8 @@ public class  SampleModelWithAdapters implements SampleInterface {
     @SlingObject
     private ResourceResolver resourceResolver;
 
-//    @OSGiService // @Inject
-//    MyFirstServicePrintLog myFirstServicePrintLog;
+    @OSGiService // @Inject
+    MyFirstServicePrintLog myFirstServicePrintLog;
 
     private String pageTitleViaSling;
     private  String pageTitleViaAEM;
@@ -64,8 +64,8 @@ public class  SampleModelWithAdapters implements SampleInterface {
                 }
                 // By Using Page API
                 pageTitleViaAEM= currentPage.getTitle();
-                // Assigning via Sling Model
-//                stringFromService = myFirstServicePrintLog.PrintLog();
+//                 Assigning via Sling Model
+                stringFromService = myFirstServicePrintLog.PrintLog();
             }
         }
     }

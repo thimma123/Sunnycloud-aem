@@ -13,7 +13,7 @@ public class SlingModelForCallingService {
 
     private String serviceData;
 
-    @OSGiService(filter = "(component.name=com.training.core.services.impl.SampleServiceImpl")
+    @OSGiService(filter = "(component.name=com.training.core.services.impl.SampleServiceImpl)")
     SampleService sampleService;
     @OSGiService
     CallServiceFromService callServiceFromService;

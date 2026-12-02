@@ -31,7 +31,7 @@ public @interface SampleOsgiConfigurations {
 
     @AttributeDefinition(
             name = "int Label",
-            description = "innt Config Example Description",
+            description = "init Config Example Description",
             type = AttributeType.INTEGER)
     int config_number_example() default 0;
 
