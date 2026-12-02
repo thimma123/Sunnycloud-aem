@@ -1,5 +1,6 @@
 package com.training.core.models;
 
+import com.training.core.services.CallServiceFromService;
 import com.training.core.services.SampleService;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
@@ -13,7 +14,9 @@ public class SlingModelForCallingService {
 
     @OSGiService
     SampleService sampleService;
-    public String getServicedata() {
+    @OSGiService
+    CallServiceFromService callServiceFromService;
+    public String getServiceData() {
         return sampleService.getName().concat(sampleService.getCity());
     }
 }
