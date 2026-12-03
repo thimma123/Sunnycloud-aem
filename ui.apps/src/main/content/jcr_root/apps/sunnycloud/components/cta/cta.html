@@ -1,9 +1,9 @@
-<sly data-sly-use.link="com.training.core.models.CtaModel">
-    <a data-sly-test="${link.valid}"
-       href="${link.linkUrl @ context='uri'}"
-       target="${link.target}"
-       rel="${link.target == '_blank' ? 'noopener noreferrer' : ''}"
+<sly data-sly-use.cta="com.training.core.models.CtaModel">
+    <a data-sly-test="${cta.valid}"
+       href="${cta.linkUrl @ context='uri'}"
+       target="${cta.target}"
+       rel="${cta.target == '_blank' ? 'noopener noreferrer' : ''}"
        class="u-cta-link">
-        ${link.linkUrl}
+        ${cta.linkUrl}
     </a>
 </sly>
