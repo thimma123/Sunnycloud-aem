@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+        xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+        xmlns:jcr="http://www.jcp.org/jcr/1.0"
+        xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Link Configuration"
+        sling:resourceType="cq/gui/components/authoring/dialog">
+
+    <content
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/container">
+
+        <items jcr:primaryType="nt:unstructured">
+
+            <linkType
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                    fieldLabel="Link Type"
+                    name="./linkType"
+                    required="{Boolean}true">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <internal
+                            jcr:primaryType="nt:unstructured"
+                            text="Internal"
+                            value="internal"/>
+
+                    <external
+                            jcr:primaryType="nt:unstructured"
+                            text="External"
+                            value="external"/>
+
+                </items>
+            </linkType>
+
+            <internalPath
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                    fieldLabel="Internal Page Path"
+                    name="./internalPath"
+                    rootPath="/content"
+                    filter="hierarchy"/>
+
+            <externalUrl
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldLabel="External URL"
+                    name="./externalUrl"
+                    emptyText="https://www.example.com"/>
+
+        </items>
+    </content>
+</jcr:root>
