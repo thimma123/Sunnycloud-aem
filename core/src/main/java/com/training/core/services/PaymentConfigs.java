@@ -1,7 +1,7 @@
-package com.training.core.services;
+    package com.training.core.services;
 
-public interface PaymentConfigs {
-    String getPaymentUrl();
+    public interface PaymentConfigs {
+        String getPaymentUrl();
 
-    String getJsonURL();
-}
+        String getJsonURL();
+    }
