@@ -15,12 +15,10 @@
 
             <linkPath
                     jcr:primaryType="nt:unstructured"
-                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                     fieldLabel="CTA Link"
-                    fieldDescription="Select an internal AEM page or enter an external HTTP/HTTPS URL."
+                    fieldDescription="Enter an internal AEM path or external HTTP/HTTPS URL."
                     name="./linkPath"
-                    rootPath="/content"
-                    filter="hierarchy"
                     required="{Boolean}true"/>
 
         </items>
