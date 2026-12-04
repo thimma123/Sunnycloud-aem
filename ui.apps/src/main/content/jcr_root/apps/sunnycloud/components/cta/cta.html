@@ -1,13 +1,19 @@
+
 <sly data-sly-use.cta="com.training.core.models.CtaModel">
+
     <div data-sly-test="${cta.valid}">
         <a href="${cta.linkUrl @ context='uri'}"
            target="${cta.target}"
            rel="${cta.target == '_blank' ? 'noopener noreferrer' : ''}"
            class="u-cta-link">
+
             ${cta.linkUrl}
+
         </a>
     </div>
+
     <div data-sly-test="${!cta.valid}">
         CTA Model loaded, but link configuration is missing or invalid.
     </div>
+
 </sly>
