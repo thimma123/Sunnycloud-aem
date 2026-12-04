@@ -30,8 +30,7 @@ import java.util.Iterator;
         service = Servlet.class,
         property = {
                 "sling.servlet.paths=/bin/updatePageTitles",
-                "sling.servlet.methods=POST",
-                "sling.servlet.extensions=txt"
+                "sling.servlet.methods=POST"
         }
 )
 public class UpdatePageTitlesServlet extends SlingAllMethodsServlet {
@@ -40,7 +39,7 @@ public class UpdatePageTitlesServlet extends SlingAllMethodsServlet {
             LoggerFactory.getLogger(UpdatePageTitlesServlet.class);
 
     private static final String PARENT_PATH =
-            "/content/sunnycloud/us/en";
+            "/content/sunnycloud/us/en/servlet-practice";
 
     private static final String SUFFIX = " - Updated";
 
@@ -60,73 +59,51 @@ public class UpdatePageTitlesServlet extends SlingAllMethodsServlet {
 
         try {
 
-            // 1. Get WRITE service resolver using CommonUtils
+            // Get WRITE service resolver using CommonUtils
             resolver = CommonUtils.getWriteResolver(resolverFactory);
 
-            if (resolver == null || !resolver.isLive()) {
-                response.sendError(500, "Unable to obtain service ResourceResolver");
-                return;
-            }
-
-            LOG.info("Service ResourceResolver obtained successfully");
-
-            // 2. Check whether parent resource exists
+            // Get parent resource
             Resource parentResource = resolver.getResource(PARENT_PATH);
 
             if (parentResource == null) {
-                response.sendError(
-                        404,
-                        "Parent resource not found: " + PARENT_PATH
-                );
+                response.sendError(404, "Parent resource not found");
                 return;
             }
 
-            LOG.info("Parent resource found: {}", PARENT_PATH);
-
-            // 3. Adapt ResourceResolver to PageManager
+            // Get PageManager
             PageManager pageManager =
                     resolver.adaptTo(PageManager.class);
 
             if (pageManager == null) {
-                response.sendError(500, "PageManager is unavailable");
+                response.sendError(500, "PageManager unavailable");
                 return;
             }
 
-            // 4. Get parent page
+            // Get parent page
             Page parentPage = pageManager.getPage(PARENT_PATH);
 
             if (parentPage == null) {
-                response.sendError(
-                        400,
-                        "Parent resource exists but is not an AEM page"
-                );
+                response.sendError(400, "Parent is not an AEM page");
                 return;
             }
 
-            LOG.info("Parent page found: {}", parentPage.getPath());
-
-            // 5. Get immediate child pages
+            // Get immediate child pages
             Iterator<Page> children = parentPage.listChildren();
 
             int updatedCount = 0;
             int skippedCount = 0;
 
-            // 6. Iterate through child pages
             while (children.hasNext()) {
 
                 Page childPage = children.next();
 
-                LOG.info("Processing child page: {}", childPage.getPath());
+                LOG.info("Processing page: {}", childPage.getPath());
 
-                // Get jcr:content resource
+                // Get jcr:content
                 Resource contentResource =
                         childPage.getContentResource();
 
                 if (contentResource == null) {
-                    LOG.warn(
-                            "jcr:content not found for {}",
-                            childPage.getPath()
-                    );
                     skippedCount++;
                     continue;
                 }
@@ -136,93 +113,59 @@ public class UpdatePageTitlesServlet extends SlingAllMethodsServlet {
                         contentResource.adaptTo(ModifiableValueMap.class);
 
                 if (properties == null) {
-                    LOG.warn(
-                            "Cannot modify properties for {}",
-                            childPage.getPath()
-                    );
                     skippedCount++;
                     continue;
                 }
 
-                // Get existing jcr:title
-                String currentTitle =
+                // Read existing title
+                String title =
                         properties.get("jcr:title", String.class);
 
-                if (currentTitle == null || currentTitle.trim().isEmpty()) {
-                    LOG.warn(
-                            "Title missing for {}",
-                            childPage.getPath()
-                    );
+                if (title == null || title.trim().isEmpty()) {
                     skippedCount++;
                     continue;
                 }
 
                 // Prevent duplicate suffix
-                if (currentTitle.endsWith(SUFFIX)) {
-                    LOG.info(
-                            "Title already updated: {}",
-                            childPage.getPath()
-                    );
+                if (title.endsWith(SUFFIX)) {
                     skippedCount++;
                     continue;
                 }
 
                 // Update title
-                String updatedTitle = currentTitle + SUFFIX;
-
-                properties.put("jcr:title", updatedTitle);
+                properties.put("jcr:title", title + SUFFIX);
 
                 updatedCount++;
 
-                LOG.info(
-                        "Updated {} : {}",
-                        childPage.getPath(),
-                        updatedTitle
-                );
+                LOG.info("Updated title: {}", title + SUFFIX);
             }
 
-            // 7. Commit repository changes
+            // Save changes
             resolver.commit();
 
-            LOG.info("All page title changes committed successfully");
-
-            // 8. Send response
-            response.setStatus(
-                    SlingHttpServletResponse.SC_OK
-            );
-
             response.getWriter().write(
-                    "Page title update completed successfully!\n" +
-                            "Parent Page: " + PARENT_PATH + "\n" +
+                    "Title update completed successfully!\n" +
                             "Updated Pages: " + updatedCount + "\n" +
                             "Skipped Pages: " + skippedCount
             );
 
         } catch (Exception e) {
 
-            LOG.error("Error while updating page titles", e);
+            LOG.error("Error updating page titles", e);
 
             if (resolver != null && resolver.isLive()) {
-                try {
-                    resolver.revert();
-                } catch (Exception revertException) {
-                    LOG.error("Unable to revert pending changes", revertException);
-                }
+                resolver.revert();
             }
 
-            if (!response.isCommitted()) {
-                response.sendError(
-                        SlingHttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-                        "Failed to update page titles. Check AEM error logs."
-                );
-            }
+            response.sendError(
+                    500,
+                    "Unable to update page titles. Check error logs."
+            );
 
         } finally {
 
-            // 9. Close service ResourceResolver
             if (resolver != null && resolver.isLive()) {
                 resolver.close();
-                LOG.info("Service ResourceResolver closed");
             }
         }
     }
