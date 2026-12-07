@@ -21,7 +21,7 @@ import java.io.IOException;
         service = Servlet.class,
         property = {
                 "sling.servlet.paths=/bin/practice",
-                "sling.servlet.resource=/apps/sunnycloud/components/callaservletviaajax",
+//                "sling.servlet.resource=/apps/sunnycloud/components/callaservletviaajax",
                 "sling.servlet.methods=GET",
                 "sling.servlet.extensions=txt"
         }

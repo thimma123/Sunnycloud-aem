@@ -1,0 +1,16 @@
+<sly data-sly-use.model="com.training.core.models.PathListModel">
+    <div class="path-list">
+        <h2>SunnyCloud Path List</h2>
+        <div data-sly-list.pathItem="${model.paths}">
+            <div class="path-item">
+                <h3>Page: ${pathItem.path}</h3>
+                <p>Total Tags: ${pathItem.tagCount}</p>
+                <ul data-sly-list.tag="${pathItem.tags}">
+                    <li>${tag.tagTitle}</li>
+                </ul>
+                <p data-sly-test="${pathItem.tagCount == 0}">No tags assigned to this page.</p>
+            </div>
+            <hr/>
+        </div>
+    </div>
+</sly>
