@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.annotation.PostConstruct;
+
+import com.training.core.Constants;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.api.resource.ValueMap;
@@ -32,7 +34,7 @@ public class PathItemModel {
             return;
         }
         Resource pageContent =
-                resourceResolver.getResource(path + "/jcr:content");
+                resourceResolver.getResource(path + Constants.JCR_Content);
 
         if (pageContent == null) {
             return;
